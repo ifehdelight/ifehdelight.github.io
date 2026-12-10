@@ -1,14 +1,88 @@
-<!DOCTYPE html>
-<html>
 
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title></title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Experiment with Python in Ifehdelight's interactive coding playground.">
+
+    <title>Python Playground | Ifehdelight</title>
+
+    <link rel="stylesheet" href="python.css">
+
+    <!-- Pyodide Python Runtime -->
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
 </head>
 
 <body>
-  
-</body>
 
+    <main class="playground">
+
+        <header class="playground-header">
+            <a href="../index.html" class="back-link">
+                ← Back to portfolio
+            </a>
+
+            <span class="runtime-status" id="runtime-status">
+                Python is loading...
+            </span>
+        </header>
+
+        <section class="playground-intro">
+            <p class="eyebrow">MY PLAYGROUND / 01</p>
+
+            <h1>Python Playground<span>.</span></h1>
+
+            <p>
+                Experiment with Python, write code, and see
+                what happens. A small space for learning by building.
+            </p>
+        </section>
+
+        <section class="editor-container">
+
+            <div class="editor-toolbar">
+                <span>main.py</span>
+
+                <button id="run-button" disabled>
+                    Run Code ▶
+                </button>
+            </div>
+
+            <textarea
+                id="code-editor"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+                autocorrect="off"
+            >numbers = [10, 20, 30]
+
+total = sum(numbers)
+
+print("Numbers:", numbers)
+print("Total:", total)</textarea>
+
+            <div class="output-header">
+                <span>OUTPUT</span>
+
+                <button id="clear-output">
+                    Clear
+                </button>
+            </div>
+
+            <pre id="output">Waiting for Python runtime...</pre>
+
+        </section>
+
+        <footer class="playground-footer">
+            <span>Powered by Pyodide</span>
+            <span>Built for experimentation.</span>
+        </footer>
+
+    </main>
+
+    <script src="python.js"></script>
+
+</body>
 </html>
