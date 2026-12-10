@@ -28,3 +28,5 @@ document.querySelectorAll("*").forEach(element => {
         console.log("Overflowing element:", element);
     }
 });
+
+lucide.createIcons();
