@@ -539,3 +539,73 @@ body {
         padding: 24px;
     }
 }
+
+
+/* ===== LEARNING JOURNEY ===== */
+
+.journey {
+    padding: 110px 8%;
+    background: #f8f8fb;
+}
+
+.journey-intro {
+    max-width: 550px;
+    margin-top: 15px;
+    color: #777;
+    line-height: 1.8;
+}
+
+.journey-content {
+    max-width: 850px;
+    margin: 55px auto 0;
+}
+
+.journey-item {
+    display: grid;
+    grid-template-columns: 65px 1fr;
+    gap: 20px;
+    padding: 30px 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.journey-number {
+    color: #6C4DFF;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.journey-status {
+    color: #6C4DFF;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.journey-item h3 {
+    margin: 10px 0;
+    font-size: 1.35rem;
+}
+
+.journey-item p {
+    max-width: 600px;
+    color: #777;
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+/* ===== MOBILE ===== */
+
+@media (max-width: 600px) {
+    .journey {
+        padding: 80px 5%;
+    }
+
+    .journey-item {
+        grid-template-columns: 35px 1fr;
+        gap: 12px;
+    }
+
+    .journey-item h3 {
+        font-size: 1.15rem;
+    }
+}
