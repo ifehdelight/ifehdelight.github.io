@@ -10,23 +10,27 @@
     <title>Ifehdelight | Software Engineer</title>
 
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
+
 <body>
 
-    <div id="app">
-        <!-- Portfolio components will go here -->
-
+    <!-- NAVBAR -->
     <header class="navbar">
-        <a href="#" class="brand">
-        ifehdelight<span>.</span>
+
+        <a href="#home" class="brand">
+            ifehdelight<span>.</span>
         </a>
 
-        <button class="menu-toggle"
+        <button
+            class="menu-toggle"
             id="menu-toggle"
             aria-label="Open navigation"
             aria-expanded="false"
-            aria-controls="nav-menu">
+            aria-controls="nav-menu"
+        >
             <span></span>
             <span></span>
         </button>
@@ -37,65 +41,151 @@
             <a href="#journey">Journey</a>
             <a href="#contact">Contact</a>
 
-            <a href="https://github.com/ifehdelight"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="nav-github">
-            GitHub <span>↗</span>
+            <a
+                href="https://github.com/ifehdelight"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="nav-github"
+                aria-label="Visit my GitHub profile"
+                title="GitHub"
+            >
+                <i data-lucide="github"></i>
             </a>
         </nav>
+
     </header>
-    
-    
-<main>
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <p class="hero-label">
-        SOFTWARE ENGINEERING STUDENT · AI ENGINEERING
-      </p>
 
-      <h1>
-        From building software
-        to understanding
-        <span>intelligence.</span>
-      </h1>
 
-      <p class="hero-description">
-        I began exploring frontend development and gradually
-        developed a deeper interest in the engineering behind
-        intelligent systems. Today, I'm building my foundations
-        in software engineering, Python, and AI/ML as I work
-        towards becoming an AI Engineer.
-      </p>
+    <!-- MAIN CONTENT -->
+    <main>
 
-      <div class="hero-actions">
-        <a href="#projects" class="btn-primary">
-          Explore my work <span>↗</span>
-        </a>
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
 
-        <a
-          href="https://github.com/ifehdelight"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="nav-github"
-          aria-label="Visit my GitHub profile"
-          title="GitHub"
-        >
-          <i data-lucide="github"></i>
-        </a>
-      </div>
+            <div class="hero-content">
+
+                <p class="hero-label">
+                    SOFTWARE ENGINEERING STUDENT · AI ENGINEERING
+                </p>
+
+                <h1>
+                    From building software
+                    to understanding
+                    <span>intelligence.</span>
+                </h1>
+
+                <p class="hero-description">
+                    I began exploring frontend development and gradually
+                    developed a deeper interest in the engineering behind
+                    intelligent systems. Today, I'm building my foundations
+                    in software engineering, Python, and AI/ML as I work
+                    towards becoming an AI Engineer.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#projects" class="btn-primary">
+                        Explore my work <span>↗</span>
+                    </a>
+
+                    <a
+                        href="https://github.com/ifehdelight"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="hero-github"
+                        aria-label="Visit my GitHub profile"
+                        title="GitHub"
+                    >
+                        <i data-lucide="github"></i>
+                        GitHub
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-footer">
+                <span>Curiosity-driven. Engineering-focused.</span>
+                <span>01 / INTRODUCTION</span>
+            </div>
+
+        </section>
+        
+        
+<!-- ABOUT SECTION -->
+<section class="about" id="about">
+
+    <div class="section-heading">
+        <p class="section-label">A LITTLE ABOUT ME</p>
+        <h2>Curious by nature.<br>
+            <span>Driven by engineering.</span>
+        </h2>
     </div>
 
-    <div class="hero-footer">
-      <span>Curiosity-driven. Engineering-focused.</span>
-      <span>01 / INTRODUCTION</span>
+    <div class="about-grid">
+
+        <div class="about-intro">
+            <p>
+                My journey into technology started with an interest
+                in frontend development. Over time, exploring how
+                software works helped me develop an interest in
+                problem-solving and understanding the logic behind
+                what I build.
+            </p>
+
+            <p>
+                As AI continued to evolve, my curiosity grew beyond
+                building interfaces. I became interested in the
+                bigger picture: how intelligent systems are built,
+                how they work, and the engineering that makes them
+                possible.
+            </p>
+
+            <p>
+                I'm now building towards AI Engineering, strengthening
+                my foundations in software engineering, Python,
+                mathematics, and machine learning.
+            </p>
+        </div>
+
+        <div class="about-card about-card-one">
+            <span class="about-card-number">01</span>
+            <h3>Where I started</h3>
+            <p>
+                Exploring frontend development and learning
+                how to turn ideas into working software.
+            </p>
+        </div>
+
+        <div class="about-card about-card-two">
+            <span class="about-card-number">02</span>
+            <h3>What drives me</h3>
+            <p>
+                Problem-solving, understanding systems,
+                and learning why things work.
+            </p>
+        </div>
+
+        <div class="about-card about-card-three">
+            <span class="about-card-number">03</span>
+            <h3>Where I'm heading</h3>
+            <p>
+                AI Engineering — from understanding
+                machine learning to building intelligent systems.
+            </p>
+        </div>
+
     </div>
-  </section>
-</main>
+
+</section>
 
 
-    </div>
+    </main>
 
+
+    <!-- JAVASCRIPT -->
     <script src="js/script.js"></script>
+
 </body>
 </html>
