@@ -19,3 +19,12 @@ navMenu.querySelectorAll("a").forEach(link => {
         menuToggle.setAttribute("aria-label", "Open navigation");
     });
 });
+
+console.log("Viewport:", document.documentElement.clientWidth);
+
+document.querySelectorAll("*").forEach(element => {
+    if (element.getBoundingClientRect().right >
+        document.documentElement.clientWidth + 1) {
+        console.log("Overflowing element:", element);
+    }
+});
