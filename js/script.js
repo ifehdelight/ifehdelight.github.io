@@ -2,6 +2,7 @@ const menuToggle = document.getElementById("menu-toggle");
 const navMenu = document.getElementById("nav-menu");
 
 function closeMenu() {
+    if (!menuToggle || !navMenu) return;
     navMenu.classList.remove("is-open");
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.setAttribute("aria-label", "Open navigation");
@@ -19,7 +20,18 @@ if (menuToggle && navMenu) {
     navMenu.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
 
     document.addEventListener("keydown", event => {
-        if (event.key === "Escape") closeMenu();
+        if (event.key === "Escape") {
+            closeMenu();
+            menuToggle.focus();
+        }
+    });
+
+    document.addEventListener("click", event => {
+        if (navMenu.classList.contains("is-open") &&
+            !navMenu.contains(event.target) &&
+            !menuToggle.contains(event.target)) {
+            closeMenu();
+        }
     });
 
     window.addEventListener("resize", () => {
@@ -38,9 +50,17 @@ if ("IntersectionObserver" in window) {
                 link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
             });
         });
-    }, { rootMargin: "-25% 0px -65%", threshold: 0 });
+    }, { rootMargin: "-20% 0px -70%", threshold: 0 });
 
     sections.forEach(section => observer.observe(section));
 }
 
-if (window.lucide) window.lucide.createIcons();
+function renderIcons() {
+    if (window.lucide) window.lucide.createIcons();
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", renderIcons, { once: true });
+} else {
+    renderIcons();
+}

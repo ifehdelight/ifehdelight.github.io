@@ -2,7 +2,7 @@
   "name": "Ifehdelight Portfolio",
   "short_name": "Ifehdelight",
   "start_url": "/",
-  "display": "standanged",
+  "display": "standalone",
   "background_color": "#0c0c10",
   "theme_color": "#0c0c10"
 }
