@@ -1,32 +1,46 @@
-
 const menuToggle = document.getElementById("menu-toggle");
 const navMenu = document.getElementById("nav-menu");
 
-menuToggle.addEventListener("click", () => {
-    const isOpen = navMenu.classList.toggle("is-open");
+function closeMenu() {
+    navMenu.classList.remove("is-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+    document.body.classList.remove("menu-open");
+}
 
-    menuToggle.setAttribute("aria-expanded", isOpen);
-    menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation" : "Open navigation"
-    );
-});
-
-navMenu.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-        navMenu.classList.remove("is-open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation");
+if (menuToggle && navMenu) {
+    menuToggle.addEventListener("click", () => {
+        const isOpen = navMenu.classList.toggle("is-open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+        document.body.classList.toggle("menu-open", isOpen);
     });
-});
 
-console.log("Viewport:", document.documentElement.clientWidth);
+    navMenu.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
 
-document.querySelectorAll("*").forEach(element => {
-    if (element.getBoundingClientRect().right >
-        document.documentElement.clientWidth + 1) {
-        console.log("Overflowing element:", element);
-    }
-});
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") closeMenu();
+    });
 
-lucide.createIcons();
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 760) closeMenu();
+    });
+}
+
+const sections = [...document.querySelectorAll("main section[id]")];
+const navLinks = [...document.querySelectorAll(".nav-menu > a[href^='#']")];
+
+if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach(link => {
+                link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
+            });
+        });
+    }, { rootMargin: "-25% 0px -65%", threshold: 0 });
+
+    sections.forEach(section => observer.observe(section));
+}
+
+if (window.lucide) window.lucide.createIcons();
