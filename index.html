@@ -1,502 +1,160 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0c0c10">
+    <meta name="description" content="Ifehdelight is a software engineering student building foundations in Python, AI/ML, machine learning, and intelligent systems.">
+    <meta name="keywords" content="Ifehdelight, Emmanuel Ife, software engineer, AI engineer, Python developer, machine learning, portfolio">
+    <meta name="author" content="Ifehdelight">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://ifehdelight.github.io/">
 
-    <meta name="description" content="Ifehdelight — Software Engineering student exploring software engineering and AI/ML.">
+    <title>Ifehdelight | Software Engineer & AI Engineering Student</title>
 
-    <title>Ifehdelight | Software Engineer</title>
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://ifehdelight.github.io/">
+    <meta property="og:title" content="Ifehdelight | Software Engineer & AI Engineering Student">
+    <meta property="og:description" content="Building practical software while developing foundations in Python, AI/ML, and intelligent systems.">
+    <meta property="og:site_name" content="Ifehdelight Portfolio">
 
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Ifehdelight | Software Engineer">
+    <meta name="twitter:description" content="Software engineering and AI/ML portfolio.">
+
+    <link rel="manifest" href="site.webmanifest">
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Ifehdelight",
+      "url": "https://ifehdelight.github.io/",
+      "email": "mailto:emmanuelifeh28@gmail.com",
+      "sameAs": [
+        "https://github.com/ifehdelight",
+        "https://x.com/ifehdelight",
+        "https://www.threads.net/@ifehdelight",
+        "https://www.instagram.com/ifehdelight/"
+      ],
+      "jobTitle": "Software Engineering Student",
+      "knowsAbout": ["Software Engineering", "Python", "Artificial Intelligence", "Machine Learning"]
+    }
+    </script>
+
+    <script src="https://unpkg.com/lucide@latest" defer></script>
 </head>
-
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- NAVBAR -->
     <header class="navbar">
+        <a href="#home" class="brand" aria-label="Ifehdelight home">ifehdelight<span>.</span></a>
 
-        <a href="#home" class="brand">
-            ifehdelight<span>.</span>
-        </a>
-
-        <button
-            class="menu-toggle"
-            id="menu-toggle"
-            aria-label="Open navigation"
-            aria-expanded="false"
-            aria-controls="nav-menu"
-        >
-            <span></span>
-            <span></span>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-menu">
+            <span></span><span></span>
         </button>
 
-        <nav class="nav-menu" id="nav-menu">
+        <nav class="nav-menu" id="nav-menu" aria-label="Primary navigation">
             <a href="#about">About</a>
             <a href="#projects">Projects</a>
             <a href="#journey">Journey</a>
             <a href="#contact">Contact</a>
-
-            <a
-                href="https://github.com/ifehdelight"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="nav-github"
-                aria-label="Visit my GitHub profile"
-                title="GitHub"
-            >
-                <i data-lucide="github"></i>
+            <a href="https://github.com/ifehdelight" target="_blank" rel="noopener noreferrer" class="nav-github" aria-label="Visit Ifehdelight's GitHub profile">
+                <i data-lucide="github" aria-hidden="true"></i>
             </a>
         </nav>
-
     </header>
 
-
-    <!-- MAIN CONTENT -->
-    <main>
-
-        <!-- HERO SECTION -->
+    <main id="main-content">
         <section class="hero" id="home">
-
             <div class="hero-content">
-
-                <p class="hero-label">
-                    SOFTWARE ENGINEERING STUDENT · AI ENGINEERING
-                </p>
-
-                <h1>
-                    From building software
-                    to understanding
-                    <span>intelligence.</span>
-                </h1>
-
-                <p class="hero-description">
-                    I began exploring frontend development and gradually
-                    developed a deeper interest in the engineering behind
-                    intelligent systems. Today, I'm building my foundations
-                    in software engineering, Python, and AI/ML as I work
-                    towards becoming an AI Engineer.
-                </p>
-
+                <p class="hero-label">SOFTWARE ENGINEERING STUDENT · AI ENGINEERING</p>
+                <h1>From building software to understanding <span>intelligence.</span></h1>
+                <p class="hero-description">I began exploring frontend development and gradually developed a deeper interest in the engineering behind intelligent systems. Today, I'm building foundations in software engineering, Python, and AI/ML as I work towards becoming an AI Engineer.</p>
                 <div class="hero-actions">
-
-                    <a href="#projects" class="btn-primary">
-                        Explore my work <span>↗</span>
+                    <a href="#projects" class="btn-primary">Explore my work <span aria-hidden="true">↗</span></a>
+                    <a href="https://github.com/ifehdelight" target="_blank" rel="noopener noreferrer" class="hero-github">
+                        <i data-lucide="github" aria-hidden="true"></i> GitHub
                     </a>
-
-                    <a
-                        href="https://github.com/ifehdelight"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="hero-github"
-                        aria-label="Visit my GitHub profile"
-                        title="GitHub"
-                    >
-                        <i data-lucide="github"></i>
-                        GitHub
-                    </a>
-
                 </div>
-
             </div>
-
-
             <div class="hero-footer">
                 <span>Curiosity-driven. Engineering-focused.</span>
                 <span>01 / INTRODUCTION</span>
             </div>
-
         </section>
-        
-        
-<!-- ABOUT SECTION -->
-<section class="about" id="about">
 
-    <div class="section-heading">
-        <p class="section-label">A LITTLE ABOUT ME</p>
-        <h2>Curious by nature.<br>
-            <span>Driven by engineering.</span>
-        </h2>
-    </div>
-
-    <div class="about-grid">
-
-        <div class="about-intro">
-            <p>
-                My journey into technology started with an interest
-                in frontend development. Over time, exploring how
-                software works helped me develop an interest in
-                problem-solving and understanding the logic behind
-                what I build.
-            </p>
-
-            <p>
-                As AI continued to evolve, my curiosity grew beyond
-                building interfaces. I became interested in the
-                bigger picture: how intelligent systems are built,
-                how they work, and the engineering that makes them
-                possible.
-            </p>
-
-            <p>
-                I'm now building towards AI Engineering, strengthening
-                my foundations in software engineering, Python,
-                mathematics, and machine learning.
-            </p>
-        </div>
-
-        <div class="about-card about-card-one">
-            <span class="about-card-number">01</span>
-            <h3>Where I started</h3>
-            <p>
-                Exploring frontend development and learning
-                how to turn ideas into working software.
-            </p>
-        </div>
-
-        <div class="about-card about-card-two">
-            <span class="about-card-number">02</span>
-            <h3>What drives me</h3>
-            <p>
-                Problem-solving, understanding systems,
-                and learning why things work.
-            </p>
-        </div>
-
-        <div class="about-card about-card-three">
-            <span class="about-card-number">03</span>
-            <h3>Where I'm heading</h3>
-            <p>
-                AI Engineering — from understanding
-                machine learning to building intelligent systems.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- FEATURED PROJECTS -->
-<section class="projects" id="projects">
-
-    <div class="section-heading">
-        <p class="section-label">SELECTED WORK</p>
-        <h2>Things I've <span>built.</span></h2>
-        <p class="projects-intro">
-            A selection of projects I've worked on while
-            exploring software development and building
-            practical solutions.
-        </p>
-    </div>
-
-    <div class="projects-grid">
-
-        <!-- STOREFRONT -->
-        <article class="project-card">
-            <div class="project-top">
-                <span class="project-category">E-COMMERCE</span>
-                <span class="project-number">01</span>
+        <section class="about" id="about">
+            <div class="section-heading">
+                <p class="section-label">A LITTLE ABOUT ME</p>
+                <h2>Curious by nature.<br><span>Driven by engineering.</span></h2>
             </div>
 
-            <h3>StoreFront</h3>
+            <div class="about-grid">
+                <div class="about-intro">
+                    <p>My journey into technology started with an interest in frontend development. Over time, exploring how software works helped me develop an interest in problem-solving and understanding the logic behind what I build.</p>
+                    <p>As AI continued to evolve, my curiosity grew beyond building interfaces. I became interested in how intelligent systems are built, how they work, and the engineering that makes them possible.</p>
+                    <p>I'm now building towards AI Engineering, strengthening my foundations in software engineering, Python, mathematics, and machine learning.</p>
+                </div>
 
-            <p>
-                An e-commerce storefront project exploring
-                the development of online shopping experiences.
-            </p>
+                <article class="about-card"><span class="about-card-number">01</span><h3>Where I started</h3><p>Exploring frontend development and learning how to turn ideas into working software.</p></article>
+                <article class="about-card"><span class="about-card-number">02</span><h3>What drives me</h3><p>Problem-solving, understanding systems, and learning why things work.</p></article>
+                <article class="about-card"><span class="about-card-number">03</span><h3>Where I'm heading</h3><p>AI Engineering — from understanding machine learning to building intelligent systems.</p></article>
+            </div>
+        </section>
 
-            <div class="project-tags">
-                <span>Web Development</span>
-                <span>Frontend</span>
+        <section class="projects" id="projects">
+            <div class="section-heading">
+                <p class="section-label">SELECTED WORK</p>
+                <h2>Things I've <span>built.</span></h2>
+                <p class="projects-intro">A selection of projects I've worked on while exploring software development and building practical solutions.</p>
             </div>
 
-            <div class="project-links">
-                <a href="https://storefront-khaki-three.vercel.app/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Live Demo ↗
-                </a>
+            <div class="projects-grid">
+                <article class="project-card"><div class="project-top"><span class="project-category">E-COMMERCE</span><span class="project-number">01</span></div><h3>StoreFront</h3><p>An e-commerce storefront project exploring the development of online shopping experiences.</p><div class="project-tags"><span>Web Development</span><span>Frontend</span></div><div class="project-links"><a href="https://storefront-khaki-three.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a><a href="https://github.com/ifehdelight/storefront" target="_blank" rel="noopener noreferrer">Source Code ↗</a></div></article>
 
-                <a href="https://github.com/ifehdelight/storefront"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Source Code ↗
-                </a>
+                <article class="project-card"><div class="project-top"><span class="project-category">SIMULATION</span><span class="project-number">02</span></div><h3>TellerX</h3><p>A browser-based ATM simulator built to explore transaction workflows and application logic.</p><div class="project-tags"><span>Web Development</span><span>Simulation</span></div><div class="project-links"><a href="https://teller-x-atm-simulator.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a><a href="https://github.com/ifehdelight/TellerX" target="_blank" rel="noopener noreferrer">Source Code ↗</a></div></article>
+
+                <article class="project-card"><div class="project-top"><span class="project-category">SPORTS TECHNOLOGY</span><span class="project-number">03</span></div><h3>FootScout</h3><p>A football discovery platform that uses TheSportsDB API to bring football information into one experience.</p><div class="project-tags"><span>JavaScript</span><span>API Integration</span></div><div class="project-links"><a href="https://footscout-umber.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a><a href="https://github.com/ifehdelight/FootScout" target="_blank" rel="noopener noreferrer">Source Code ↗</a></div></article>
+
+                <article class="project-card"><div class="project-top"><span class="project-category">CONTENT PLATFORM</span><span class="project-number">04</span></div><h3>Siteversity</h3><p>A content-focused blogging platform exploring modern web development.</p><div class="project-tags"><span>Next.js</span><span>Web Development</span></div><div class="project-links"><a href="https://siteversity.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a><a href="https://github.com/ifehdelight/siteversity" target="_blank" rel="noopener noreferrer">Source Code ↗</a></div></article>
             </div>
-        </article>
+        </section>
 
-
-        <!-- TELLERX -->
-        <article class="project-card">
-            <div class="project-top">
-                <span class="project-category">SIMULATION</span>
-                <span class="project-number">02</span>
+        <section class="journey" id="journey">
+            <div class="section-heading"><p class="section-label">THE ROAD AHEAD</p><h2>Learning with <span>intention.</span></h2><p class="journey-intro">A continuous journey of learning, experimenting, and building a deeper understanding of technology.</p></div>
+            <div class="journey-content">
+                <article class="journey-item"><span class="journey-number">01</span><div><span class="journey-status">FOUNDATION</span><h3>Software Engineering</h3><p>Building strong programming and software engineering fundamentals through Python, Git, databases, and problem-solving.</p></div></article>
+                <article class="journey-item"><span class="journey-number">02</span><div><span class="journey-status">UP NEXT</span><h3>Mathematics &amp; Machine Learning</h3><p>Developing the mathematical understanding and machine learning foundations behind intelligent systems.</p></div></article>
+                <article class="journey-item"><span class="journey-number">03</span><div><span class="journey-status">FUTURE FOCUS</span><h3>Deep Learning &amp; LLMs</h3><p>Exploring neural networks, deep learning, and the engineering behind large language models.</p></div></article>
+                <article class="journey-item"><span class="journey-number">04</span><div><span class="journey-status">LONG-TERM DIRECTION</span><h3>AI Engineering</h3><p>Learning to build, evaluate, deploy, and maintain intelligent systems in production.</p></div></article>
             </div>
+        </section>
 
-            <h3>TellerX</h3>
-
-            <p>
-                A browser-based ATM simulator built to explore
-                transaction workflows and application logic.
-            </p>
-
-            <div class="project-tags">
-                <span>Web Development</span>
-                <span>Simulation</span>
+        <section class="contact" id="contact">
+            <div class="contact-content">
+                <p class="section-label">GET IN TOUCH</p>
+                <h2>Have an idea? <span>Let's connect.</span></h2>
+                <p class="contact-description">I'm always open to meaningful conversations, interesting ideas, and opportunities to learn, collaborate, and build.</p>
+                <a href="mailto:emmanuelifeh28@gmail.com" class="contact-email">emmanuelifeh28@gmail.com ↗</a>
+                <div class="social-links">
+                    <a href="https://x.com/ifehdelight" target="_blank" rel="noopener noreferrer">X <span>↗</span></a>
+                    <a href="https://www.threads.net/@ifehdelight" target="_blank" rel="noopener noreferrer">Threads <span>↗</span></a>
+                    <a href="https://github.com/ifehdelight" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+                    <a href="https://www.instagram.com/ifehdelight/" target="_blank" rel="noopener noreferrer">Instagram <span>↗</span></a>
+                </div>
             </div>
-
-            <div class="project-links">
-                <a href="https://teller-x-atm-simulator.vercel.app/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Live Demo ↗
-                </a>
-
-                <a href="https://github.com/ifehdelight/TellerX"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Source Code ↗
-                </a>
-            </div>
-        </article>
-
-
-        <!-- FOOTSCOUT -->
-        <article class="project-card">
-            <div class="project-top">
-                <span class="project-category">SPORTS TECHNOLOGY</span>
-                <span class="project-number">03</span>
-            </div>
-
-            <h3>FootScout</h3>
-
-            <p>
-                A football discovery platform that uses
-                TheSportsDB API to bring football information
-                into one experience.
-            </p>
-
-            <div class="project-tags">
-                <span>JavaScript</span>
-                <span>API Integration</span>
-            </div>
-
-            <div class="project-links">
-                <a href="https://footscout-umber.vercel.app/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Live Demo ↗
-                </a>
-
-                <a href="https://github.com/ifehdelight/FootScout"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Source Code ↗
-                </a>
-            </div>
-        </article>
-
-
-        <!-- SITEVERSITY -->
-        <article class="project-card">
-            <div class="project-top">
-                <span class="project-category">CONTENT PLATFORM</span>
-                <span class="project-number">04</span>
-            </div>
-
-            <h3>Siteversity</h3>
-
-            <p>
-                A content-focused blogging platform exploring
-                modern web development.
-            </p>
-
-            <div class="project-tags">
-                <span>Next.js</span>
-                <span>Web Development</span>
-            </div>
-
-            <div class="project-links">
-                <a href="https://siteversity.vercel.app/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Live Demo ↗
-                </a>
-
-                <a href="https://github.com/ifehdelight/siteversity"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Source Code ↗
-                </a>
-            </div>
-        </article>
-
-    </div>
-
-</section>
-
-<!-- LEARNING JOURNEY SECTION -->
-<section class="journey" id="journey">
-
-    <div class="section-heading">
-        <p class="section-label">THE ROAD AHEAD</p>
-
-        <h2>
-            Learning with
-            <span>intention.</span>
-        </h2>
-
-        <p class="journey-intro">
-            A continuous journey of learning, experimenting,
-            and building a deeper understanding of technology.
-        </p>
-    </div>
-
-    <div class="journey-content">
-
-        <article class="journey-item">
-            <span class="journey-number">01</span>
-
-            <div>
-                <span class="journey-status">FOUNDATION</span>
-                <h3>Software Engineering</h3>
-                <p>
-                    Building strong programming and software
-                    engineering fundamentals through Python,
-                    Git, databases, and problem-solving.
-                </p>
-            </div>
-        </article>
-
-        <article class="journey-item">
-            <span class="journey-number">02</span>
-
-            <div>
-                <span class="journey-status">UP NEXT</span>
-                <h3>Mathematics & Machine Learning</h3>
-                <p>
-                    Developing the mathematical understanding
-                    and machine learning foundations behind
-                    intelligent systems.
-                </p>
-            </div>
-        </article>
-
-        <article class="journey-item">
-            <span class="journey-number">03</span>
-
-            <div>
-                <span class="journey-status">FUTURE FOCUS</span>
-                <h3>Deep Learning & LLMs</h3>
-                <p>
-                    Exploring neural networks, deep learning,
-                    and the engineering behind large language models.
-                </p>
-            </div>
-        </article>
-
-        <article class="journey-item">
-            <span class="journey-number">04</span>
-
-            <div>
-                <span class="journey-status">LONG-TERM DIRECTION</span>
-                <h3>AI Engineering</h3>
-                <p>
-                    Learning to build, evaluate, deploy,
-                    and maintain intelligent systems in production.
-                </p>
-            </div>
-        </article>
-
-    </div>
-
-</section>
-
-<!-- CONTACT SECTION -->
-<section class="contact" id="contact">
-
-    <div class="contact-content">
-
-        <p class="section-label">GET IN TOUCH</p>
-
-        <h2>
-            Have an idea?
-            <span>Let's connect.</span>
-        </h2>
-
-        <p class="contact-description">
-            I'm always open to meaningful conversations,
-            interesting ideas, and opportunities to learn,
-            collaborate, and build.
-        </p>
-
-        <a href="mailto:emmanuelifeh28@gmail.com"
-           class="contact-email">
-            emmanuelifeh28@gmail.com ↗
-        </a>
-
-        <div class="social-links">
-
-            <a href="https://x.com/ifehdelight"
-               target="_blank"
-               rel="noopener noreferrer">
-                X <span>↗</span>
-            </a>
-
-            <a href="https://www.threads.net/@ifehdelight"
-               target="_blank"
-               rel="noopener noreferrer">
-                Threads <span>↗</span>
-            </a>
-
-            <a href="https://github.com/ifehdelight"
-               target="_blank"
-               rel="noopener noreferrer">
-                GitHub <span>↗</span>
-            </a>
-
-            <a href="https://www.instagram.com/ifehdelight/"
-               target="_blank"
-               rel="noopener noreferrer">
-                Instagram <span>↗</span>
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- FOOTER -->
-<footer class="footer">
-
-    <a href="#home" class="footer-brand">
-        ifehdelight<span>.</span>
-    </a>
-
-    <p>
-        Building, learning, and exploring the engineering
-        behind intelligent systems.
-    </p>
-
-    <div class="footer-bottom">
-        <span>© 2026 ifehdelight. All rights reserved.</span>
-
-        <a href="#home">Back to top ↑</a>
-    </div>
-
-</footer>
-
-
+        </section>
     </main>
 
+    <footer class="footer">
+        <a href="#home" class="footer-brand">ifehdelight<span>.</span></a>
+        <p>Building, learning, and exploring the engineering behind intelligent systems.</p>
+        <div class="footer-bottom"><span>© 2026 ifehdelight. All rights reserved.</span><a href="#home">Back to top ↑</a></div>
+    </footer>
 
-    <!-- JAVASCRIPT -->
     <script src="js/script.js"></script>
-
 </body>
 </html>
