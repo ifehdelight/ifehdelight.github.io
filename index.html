@@ -22,6 +22,22 @@
   <div class="site-wrap">
     <header class="topbar">
       <a class="logo" href="#home" aria-label="ifehdelight. home">ifehdelight<span>.</span></a>
+      <button class="search-toggle" type="button" aria-expanded="false" aria-controls="quick-search" aria-label="Open section search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+      </button>
+      <div class="quick-search" id="quick-search" hidden>
+        <label class="sr-only" for="section-search">Jump to a section</label>
+        <input id="section-search" type="search" placeholder="Jump to a section…" autocomplete="off">
+        <nav class="quick-search-links" aria-label="Section search results">
+          <a href="#about" data-search-link>About</a>
+          <a href="#work" data-search-link>Featured project</a>
+          <a href="#toolkit" data-search-link>Toolkit</a>
+          <a href="#journey" data-search-link>My journey · timeline</a>
+          <a href="#contact" data-search-link>Contact</a>
+        </nav>
+        <p class="search-empty" hidden>No sections match that search.</p>
+        <span class="search-hint">ESC TO CLOSE</span>
+      </div>
       <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="#work">Projects</a><a href="#about">About</a><a href="#toolkit">Toolkit</a><a href="#journey">Direction</a>
@@ -33,7 +49,7 @@
       <section class="hero" id="home">
         <div class="hero-copy">
           <p class="eyebrow"><span class="status-dot"></span> SOFTWARE ENGINEERING STUDENT <span class="eyebrow-divider">/</span> BUILDING TOWARD AI</p>
-          <h1>Curious by nature.<br><span>Building toward</span><br>AI engineering.</h1>
+          <h1>Curious about systems.<br><span>Building toward</span><br>AI engineering.</h1>
           <p class="hero-intro">I’m ifehdelight, a software engineering student moving from frontend foundations toward AI engineering. I care about how products work, not only how they look.</p>
           <div class="hero-links"><a class="button button-dark" href="#work">Explore selected work <span aria-hidden="true">↓</span></a><a class="quiet-link" href="mailto:emmanuelifeh28@gmail.com">Available for good conversations <span aria-hidden="true">↗</span></a></div>
           <div class="hero-footnote"><span>BASED IN NIGERIA</span><span>LEARNING IN PUBLIC · BUILDING WITH INTENT</span></div>
@@ -93,7 +109,41 @@
       </section>
 
       <section class="toolkit" id="toolkit"><div class="section-meta"><span>03</span><span>TOOLS I’VE ACTUALLY USED</span></div><div class="toolkit-content"><div class="toolkit-heading"><p class="eyebrow">MY CURRENT TOOLKIT</p><h2>Foundations first.<br><em>Then further.</em></h2><p>Based on my public projects—not a wish-list of technologies. My strongest evidence today is in frontend work, with Python and AI engineering as active learning areas.</p></div><div class="stack-groups"><article class="stack-group"><span class="stack-index">01</span><div><h3>Web foundations</h3><p>HTML · CSS · JavaScript</p><small>Responsive layouts, semantic interfaces, browser behavior, and modular JavaScript.</small></div><b>IN PROJECTS</b></article><article class="stack-group"><span class="stack-index">02</span><div><h3>Modern frontend</h3><p>TypeScript · React · Vite</p><small>Used in Siteversity; building familiarity with component-driven application structure and typed code.</small></div><b>IN PROJECTS</b></article><article class="stack-group"><span class="stack-index">03</span><div><h3>Styling &amp; interface</h3><p>Tailwind CSS · Radix UI · Lucide</p><small>Utility styling and accessible React UI primitives are present in the Siteversity dependencies.</small></div><b>IN PROJECTS</b></article><article class="stack-group"><span class="stack-index">04</span><div><h3>Data &amp; persistence</h3><p>REST APIs · Local Storage</p><small>API-powered player search in FootScout; browser-persisted shopping bag state in StoreFront.</small></div><b>IN PROJECTS</b></article><article class="stack-group"><span class="stack-index">05</span><div><h3>Programming &amp; workflow</h3><p>Python · Git · GitHub</p><small>Python practice and a Python utility project; source control across public repositories.</small></div><b>BUILDING</b></article><article class="stack-group"><span class="stack-index">06</span><div><h3>Learning direction</h3><p>Mathematics · Machine Learning · AI</p><small>Current study goals. I’m developing this foundation; these aren’t presented as production experience.</small></div><b>LEARNING</b></article></div></div></section>
-      <section class="journey" id="journey"><div class="section-meta light-meta"><span>04</span><span>THE ROAD AHEAD</span></div><div class="journey-content"><div><p class="eyebrow">A DELIBERATE DIRECTION</p><h2>Build the base.<br><em>Earn the next step.</em></h2></div><div class="journey-steps"><article><span>NOW</span><div><h3>Software engineering</h3><p>Strengthen Python, programming fundamentals, Git, databases, and problem-solving.</p></div></article><article><span>NEXT</span><div><h3>Mathematics &amp; machine learning</h3><p>Develop the quantitative foundations needed to understand, train, and evaluate models.</p></div></article><article><span>THEN</span><div><h3>Deep learning &amp; AI engineering</h3><p>Explore neural networks and LLMs, then learn to ship, monitor, and maintain intelligent systems.</p></div></article></div></div></section>
+      <section class="tech-ribbon" aria-label="Technologies and tools">
+        <p class="ribbon-caption">A FEW TOOLS IN MY WORKBENCH</p>
+        <div class="ribbon-track ribbon-forward" aria-hidden="true">
+          <div class="ribbon-group"><span>⌘ &nbsp; HTML &amp; CSS</span><span>JS &nbsp; JavaScript</span><span>TS &nbsp; TypeScript</span><span>⚛ &nbsp; React</span><span>API &nbsp; REST APIs</span><span>⌂ &nbsp; Local Storage</span><span>Py &nbsp; Python</span><span>⌁ &nbsp; Git &amp; GitHub</span></div>
+          <div class="ribbon-group"><span>⌘ &nbsp; HTML &amp; CSS</span><span>JS &nbsp; JavaScript</span><span>TS &nbsp; TypeScript</span><span>⚛ &nbsp; React</span><span>API &nbsp; REST APIs</span><span>⌂ &nbsp; Local Storage</span><span>Py &nbsp; Python</span><span>⌁ &nbsp; Git &amp; GitHub</span></div>
+        </div>
+        <div class="ribbon-track ribbon-reverse" aria-hidden="true">
+          <div class="ribbon-group"><span>V &nbsp; Vite</span><span>TW &nbsp; Tailwind CSS</span><span>⌘ &nbsp; JavaScript modules</span><span>API &nbsp; TheSportsDB</span><span>ML &nbsp; Machine learning · learning</span><span>Git &nbsp; Version control</span><span>UI &nbsp; Responsive design</span></div>
+          <div class="ribbon-group"><span>V &nbsp; Vite</span><span>TW &nbsp; Tailwind CSS</span><span>⌘ &nbsp; JavaScript modules</span><span>API &nbsp; TheSportsDB</span><span>ML &nbsp; Machine learning · learning</span><span>Git &nbsp; Version control</span><span>UI &nbsp; Responsive design</span></div>
+        </div>
+      </section>
+      <section class="journey" id="journey">
+        <div class="section-meta light-meta"><span>04</span><span>THE ROAD AHEAD</span></div>
+        <div class="journey-content">
+          <div class="journey-intro">
+            <p class="eyebrow">A DELIBERATE DIRECTION</p>
+            <h2>One step at a time.<br><em>Built to last.</em></h2>
+            <p class="journey-summary">A learning path, not a shortcut. Each stage gives me a stronger foundation for the next.</p>
+          </div>
+          <ol class="journey-timeline">
+            <li class="timeline-step is-current">
+              <span class="timeline-marker" aria-hidden="true"></span>
+              <div class="timeline-copy"><span class="timeline-label">NOW · BUILDING THE BASE</span><h3>Software engineering</h3><p>Strengthen Python, programming fundamentals, Git, databases, and problem-solving.</p><span class="timeline-tags">PYTHON <i>·</i> FUNDAMENTALS <i>·</i> DATABASES</span></div>
+            </li>
+            <li class="timeline-step">
+              <span class="timeline-marker" aria-hidden="true"></span>
+              <div class="timeline-copy"><span class="timeline-label">NEXT · LEARNING TO REASON</span><h3>Mathematics &amp; machine learning</h3><p>Build the quantitative foundation to understand, train, and evaluate models.</p><span class="timeline-tags">LINEAR ALGEBRA <i>·</i> STATISTICS <i>·</i> MODELS</span></div>
+            </li>
+            <li class="timeline-step">
+              <span class="timeline-marker" aria-hidden="true"></span>
+              <div class="timeline-copy"><span class="timeline-label">THEN · MAKING IT USEFUL</span><h3>AI engineering</h3><p>Explore deep learning and LLMs, then learn to ship, monitor, and maintain reliable intelligent systems.</p><span class="timeline-tags">DEEP LEARNING <i>·</i> EVALUATION <i>·</i> DEPLOYMENT</span></div>
+            </li>
+          </ol>
+        </div>
+      </section>
       <section class="contact" id="contact">
         <p class="eyebrow">HAVE A GOOD PROBLEM TO SOLVE?</p>
         <h2>Let’s make<br><em>something useful.</em></h2>
