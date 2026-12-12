@@ -14,7 +14,7 @@ async function initialize() {
 
         pyodide.setStderr({
             batched: (text) => {
-                self.postMessage({ type: "output", text: text + "\n" });
+                self.postMessage({ type: "stderr", text: text + "\n" });
             }
         });
 

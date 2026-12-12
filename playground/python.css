@@ -172,6 +172,10 @@ body {
     overflow-wrap: anywhere;
 }
 
+.stderr-text {
+    color: #d1242f;
+}
+
 /* ===== FOOTER ===== */
 
 .playground-footer {

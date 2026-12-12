@@ -32,6 +32,13 @@ function createPythonWorker() {
             output.textContent += data.text;
         }
 
+        if (data.type === "stderr") {
+            const stderrSpan = document.createElement("span");
+            stderrSpan.className = "stderr-text";
+            stderrSpan.textContent = data.text;
+            output.appendChild(stderrSpan);
+        }
+
         if (data.type === "complete") {
             if (!output.textContent.trim()) {
                 output.textContent =
