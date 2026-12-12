@@ -15,6 +15,7 @@ const closeSearch = (returnFocus = false) => {
   if (!searchToggle || !searchPanel) return;
   searchPanel.hidden = true;
   searchToggle.setAttribute('aria-expanded', 'false');
+  searchToggle.setAttribute('aria-label', 'Open section search');
   if (searchInput) searchInput.value = '';
   searchPanel.querySelectorAll('[data-search-link]').forEach((link) => {
     link.hidden = false;
@@ -41,6 +42,7 @@ if (searchToggle && searchPanel && searchInput) {
     const open = searchPanel.hidden;
     searchPanel.hidden = !open;
     searchToggle.setAttribute('aria-expanded', String(open));
+    searchToggle.setAttribute('aria-label', open ? 'Close section search' : 'Open section search');
     if (open) searchInput.focus();
   });
 
@@ -75,6 +77,7 @@ document.addEventListener('keydown', (event) => {
     event.preventDefault();
     searchPanel.hidden = false;
     searchToggle.setAttribute('aria-expanded', 'true');
+    searchToggle.setAttribute('aria-label', 'Close section search');
     searchInput?.focus();
   }
 });
