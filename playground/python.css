@@ -98,6 +98,11 @@ body {
     font-size: 0.85rem;
 }
 
+.editor-actions {
+    display: flex;
+    gap: 10px;
+}
+
 #run-button {
     background: #6C4DFF;
     color: #fff;
