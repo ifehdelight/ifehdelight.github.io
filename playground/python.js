@@ -105,4 +105,11 @@ clearButton.addEventListener("click", () => {
     output.textContent = "";
 });
 
+codeEditor.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab") return;
+
+    event.preventDefault();
+    codeEditor.setRangeText("    ", codeEditor.selectionStart, codeEditor.selectionEnd, "end");
+});
+
 createPythonWorker();
