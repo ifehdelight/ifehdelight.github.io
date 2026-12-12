@@ -23,13 +23,22 @@ async function initialize() {
     } catch (error) {
         self.postMessage({
             type: "error",
-            text: error.message
+            text: error.message,
+            fatal: true
         });
     }
 }
 
 self.addEventListener("message", async (event) => {
-    if (event.data.type !== "run" || !pyodide) return;
+    if (event.data.type !== "run") return;
+
+    if (!pyodide) {
+        self.postMessage({
+            type: "error",
+            text: "Python is not ready yet. Please wait for it to finish loading."
+        });
+        return;
+    }
 
     try {
         const code = event.data.code;

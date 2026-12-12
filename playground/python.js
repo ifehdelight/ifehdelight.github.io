@@ -7,8 +7,10 @@ const clearButton = document.getElementById("clear-output");
 
 let pythonWorker;
 let isRunning = false;
+let pythonReady = false;
 
 function createPythonWorker() {
+    pythonReady = false;
     pythonWorker = new Worker("./python-worker.js", {
         type: "module"
     });
@@ -21,6 +23,7 @@ function createPythonWorker() {
         const data = event.data;
 
         if (data.type === "ready") {
+            pythonReady = true;
             statusElement.textContent = "Python ready";
             runButton.disabled = false;
         }
@@ -39,26 +42,40 @@ function createPythonWorker() {
         }
 
         if (data.type === "error") {
-            output.textContent += data.text;
-            finishExecution();
+            const errorText = data.text ?? "Unknown error";
+            output.textContent += errorText.endsWith("\n") ? errorText : errorText + "\n";
+
+            if (data.fatal) {
+                pythonReady = false;
+                isRunning = false;
+                runButton.disabled = true;
+                stopButton.disabled = true;
+                statusElement.textContent = "Failed to load Python — reload to retry";
+            } else {
+                finishExecution();
+            }
         }
     };
 
     pythonWorker.onerror = (error) => {
-        output.textContent += "Worker error: " + error.message;
-        finishExecution();
+        output.textContent += "Worker error: " + error.message + "\n";
+        pythonReady = false;
+        isRunning = false;
+        runButton.disabled = true;
+        stopButton.disabled = true;
+        statusElement.textContent = "Failed to load Python — reload to retry";
     };
 }
 
 function finishExecution() {
     isRunning = false;
-    runButton.disabled = false;
+    runButton.disabled = !pythonReady;
     stopButton.disabled = true;
-    statusElement.textContent = "Python ready";
+    statusElement.textContent = pythonReady ? "Python ready" : "Failed to load Python";
 }
 
 runButton.addEventListener("click", () => {
-    if (isRunning || !pythonWorker) return;
+    if (isRunning || !pythonWorker || !pythonReady) return;
 
     output.textContent = "";
     isRunning = true;
