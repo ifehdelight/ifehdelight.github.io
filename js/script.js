@@ -62,6 +62,12 @@ if (searchToggle && searchPanel && searchInput) {
   searchPanel.querySelectorAll('[data-search-link]').forEach((link) => {
     link.addEventListener('click', () => closeSearch());
   });
+
+  document.addEventListener('click', (event) => {
+    if (searchPanel.hidden) return;
+    if (searchPanel.contains(event.target) || searchToggle.contains(event.target)) return;
+    closeSearch();
+  });
 }
 
 document.addEventListener('keydown', (event) => {
