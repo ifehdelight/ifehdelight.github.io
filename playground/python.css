@@ -230,3 +230,26 @@ body {
 .editor-toolbar button {
     white-space: nowrap;
 }
+/* Repository examples and optional scripted stdin. */
+.example-toolbar { display: grid; gap: 9px; padding: 15px 20px; border-bottom: 1px solid #e5e5e5; background: #f2f2f6; }
+.example-toolbar > label, .program-input-wrap > label { color: #666; font-size: .68rem; font-weight: 700; letter-spacing: .08em; }
+.example-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+#example-select { min-width: 0; flex: 1 1 180px; padding: 9px 10px; border: 1px solid #ddd; border-radius: 7px; background: #fff; color: #222; font: inherit; }
+#load-example { padding: 9px 12px; border: 0; border-radius: 7px; background: #6C4DFF; color: #fff; font-weight: 600; cursor: pointer; }
+#load-example:disabled { opacity: .55; cursor: wait; }
+#example-source { color: #5a43d6; font-size: .78rem; text-decoration: none; }
+#example-source:hover { text-decoration: underline; }
+#example-status { min-height: 1em; color: #777; font-size: .72rem; line-height: 1.4; }
+.program-input-wrap { display: grid; gap: 8px; padding: 14px 20px; border-top: 1px solid #e5e5e5; background: #fafafd; }
+.program-input-wrap > label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.program-input-wrap > label span { color: #888; font-weight: 400; letter-spacing: 0; }
+#program-input { width: 100%; min-height: 62px; resize: vertical; padding: 10px 12px; border: 1px solid #ddd; border-radius: 7px; background: #fff; color: #333; font: .82rem/1.5 monospace; }
+.is-embedded { min-width: 0; background: #f8f8fb; }
+.is-embedded .playground { max-width: 100%; padding: 12px; }
+.is-embedded .playground-header { margin-bottom: 0; }
+.is-embedded .back-link, .is-embedded .playground-intro, .is-embedded .playground-footer { display: none; }
+.is-embedded .editor-container { border-radius: 10px; }
+.is-embedded #code-editor { min-height: 190px; }
+.is-embedded .program-input-wrap { padding: 11px 14px; }
+.is-embedded .example-toolbar, .is-embedded .editor-toolbar, .is-embedded .output-header { padding-left: 14px; padding-right: 14px; }
+@media (max-width: 600px) { .example-controls { align-items: stretch; } #example-select { flex-basis: 100%; } #load-example { flex: 1; } .is-embedded #code-editor { min-height: 175px; } }

@@ -43,9 +43,11 @@ Other details:
 
 ## Python Playground
 
-[`playground/python.html`](https://ifehdelight.github.io/playground/python.html) is a small in-browser Python editor for learning by building:
+[`playground/python.html`](https://ifehdelight.github.io/playground/python.html) is a small in-browser Python editor for learning by building. The same editor is embedded in the homepage's Python Playground section.
 
 - Python runs **entirely in the browser** via [Pyodide](https://pyodide.org/) (v0.27.7, loaded from CDN) inside a Web Worker — no server round-trip.
+- Choose a project to load its current `.py` source from [ifehdelight-python-playground](https://github.com/ifehdelight/ifehdelight-python-playground), then open its source on GitHub or edit and run it in the browser.
+- Programs using `input()` read queued responses from the optional input box, one response per line.
 - `stdout` and `stderr` are streamed separately to the output panel, so errors are visually distinct.
 - Run / Stop / Clear controls; **Stop** terminates and recreates the worker, so infinite loops can be interrupted.
 - The editor inserts four spaces on `Tab` instead of moving focus.

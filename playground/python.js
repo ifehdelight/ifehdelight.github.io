@@ -4,6 +4,13 @@ const stopButton = document.getElementById("stop-button");
 const codeEditor = document.getElementById("code-editor");
 const output = document.getElementById("output");
 const clearButton = document.getElementById("clear-output");
+const exampleSelect = document.getElementById("example-select");
+const loadExampleButton = document.getElementById("load-example");
+const exampleSource = document.getElementById("example-source");
+const exampleStatus = document.getElementById("example-status");
+const programInput = document.getElementById("program-input");
+const repoRawBase = "https://raw.githubusercontent.com/ifehdelight/ifehdelight-python-playground/main/";
+const repoBlobBase = "https://github.com/ifehdelight/ifehdelight-python-playground/blob/main/";
 
 let pythonWorker;
 let isRunning = false;
@@ -11,9 +18,7 @@ let pythonReady = false;
 
 function createPythonWorker() {
     pythonReady = false;
-    pythonWorker = new Worker("./python-worker.js", {
-        type: "module"
-    });
+    pythonWorker = new Worker("./python-worker.js", { type: "module" });
 
     statusElement.textContent = "Loading Python...";
     runButton.disabled = true;
@@ -29,7 +34,7 @@ function createPythonWorker() {
         }
 
         if (data.type === "output") {
-            output.textContent += data.text;
+            output.appendChild(document.createTextNode(data.text));
         }
 
         if (data.type === "stderr") {
@@ -41,16 +46,14 @@ function createPythonWorker() {
 
         if (data.type === "complete") {
             if (!output.textContent.trim()) {
-                output.textContent =
-                    "Code executed successfully (no output).";
+                output.textContent = "Code executed successfully (no output).";
             }
-
             finishExecution();
         }
 
         if (data.type === "error") {
             const errorText = data.text ?? "Unknown error";
-            output.textContent += errorText.endsWith("\n") ? errorText : errorText + "\n";
+            output.appendChild(document.createTextNode(errorText.endsWith("\n") ? errorText : errorText + "\n"));
 
             if (data.fatal) {
                 pythonReady = false;
@@ -65,7 +68,7 @@ function createPythonWorker() {
     };
 
     pythonWorker.onerror = (error) => {
-        output.textContent += "Worker error: " + error.message + "\n";
+        output.appendChild(document.createTextNode("Worker error: " + error.message + "\n"));
         pythonReady = false;
         isRunning = false;
         runButton.disabled = true;
@@ -86,25 +89,22 @@ runButton.addEventListener("click", () => {
 
     output.textContent = "";
     isRunning = true;
-
     runButton.disabled = true;
     stopButton.disabled = false;
     statusElement.textContent = "Running...";
 
     pythonWorker.postMessage({
         type: "run",
-        code: codeEditor.value
+        code: codeEditor.value,
+        stdinLines: programInput.value ? programInput.value.split(/\r?\n/) : []
     });
 });
 
 stopButton.addEventListener("click", () => {
     if (!isRunning) return;
-
     pythonWorker.terminate();
-
-    output.textContent += "\nExecution stopped.";
+    output.appendChild(document.createTextNode("\nExecution stopped."));
     isRunning = false;
-
     createPythonWorker();
 });
 
@@ -114,9 +114,46 @@ clearButton.addEventListener("click", () => {
 
 codeEditor.addEventListener("keydown", (event) => {
     if (event.key !== "Tab") return;
-
     event.preventDefault();
     codeEditor.setRangeText("    ", codeEditor.selectionStart, codeEditor.selectionEnd, "end");
 });
+
+async function loadSelectedExample() {
+    if (!exampleSelect || !loadExampleButton) return;
+    const path = exampleSelect.value;
+    const option = exampleSelect.selectedOptions[0];
+    const title = option?.dataset.title || option?.textContent || "Python example";
+    exampleStatus.textContent = `Loading ${title} from GitHub…`;
+    loadExampleButton.disabled = true;
+    if (exampleSource) exampleSource.href = repoBlobBase + path;
+
+    try {
+        const response = await fetch(repoRawBase + path);
+        if (!response.ok) throw new Error(`GitHub returned HTTP ${response.status}`);
+        codeEditor.value = await response.text();
+        programInput.value = option?.dataset.stdin || "";
+        output.textContent = "Example loaded. Add any required input, then run it.";
+        exampleStatus.textContent = `${title} loaded from ifehdelight-python-playground.`;
+        if (path === "contact-book/contact.py") {
+            exampleStatus.textContent += " Note: this source references load_contacts/save_contacts, which are not defined in the repo file.";
+        }
+    } catch (error) {
+        exampleStatus.textContent = `Could not load the example: ${error.message}`;
+    } finally {
+        loadExampleButton.disabled = false;
+    }
+}
+
+if (exampleSelect && loadExampleButton) {
+    exampleSelect.addEventListener("change", () => {
+        if (exampleSource) exampleSource.href = repoBlobBase + exampleSelect.value;
+    });
+    loadExampleButton.addEventListener("click", loadSelectedExample);
+    loadSelectedExample();
+}
+
+if (new URLSearchParams(window.location.search).has("embed")) {
+    document.body.classList.add("is-embedded");
+}
 
 createPythonWorker();

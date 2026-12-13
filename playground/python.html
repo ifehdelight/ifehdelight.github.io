@@ -40,6 +40,24 @@
 
         <section class="editor-container">
 
+            <div class="example-toolbar">
+                <label for="example-select">PROJECTS FROM YOUR PYTHON REPO</label>
+                <div class="example-controls">
+                    <select id="example-select">
+                        <option value="evennumbers/even.py" data-title="Even Number Filter">Even Number Filter</option>
+                        <option value="calculator/calculator.py" data-title="Mini Calculator" data-stdin="12&#10;3">Mini Calculator</option>
+                        <option value="password-generator/password.py" data-title="Password Generator" data-stdin="12">Password Generator</option>
+                        <option value="guessgame/guessgame.py" data-title="Number Guessing Game" data-stdin="1&#10;2&#10;3&#10;4&#10;5&#10;6&#10;7&#10;8&#10;9&#10;10&#10;11&#10;12&#10;13&#10;14&#10;15&#10;16&#10;17&#10;18&#10;19&#10;20">Number Guessing Game</option>
+                        <option value="task-manager/task.py" data-title="Task Manager" data-stdin="5">Task Manager</option>
+                        <option value="inventory/inventory.py" data-title="Expense Tracker" data-stdin="7">Expense Tracker</option>
+                        <option value="contact-book/contact.py" data-title="Contact Book" data-stdin="6">Contact Book</option>
+                    </select>
+                    <button id="load-example">Load example</button>
+                    <a id="example-source" href="https://github.com/ifehdelight/ifehdelight-python-playground/blob/main/evennumbers/even.py" target="_blank" rel="noopener noreferrer">View source ↗</a>
+                </div>
+                <span id="example-status" aria-live="polite">Loading examples from GitHub…</span>
+            </div>
+
             <div class="editor-toolbar">
                 <span>main.py</span>
 
@@ -66,6 +84,11 @@ total = sum(numbers)
 
 print("Numbers:", numbers)
 print("Total:", total)</textarea>
+
+            <div class="program-input-wrap">
+                <label for="program-input">INPUT FOR input() <span>Optional · one response per line</span></label>
+                <textarea id="program-input" rows="3" spellcheck="false" placeholder="For the calculator, enter 12 then 3 on separate lines."></textarea>
+            </div>
 
             <div class="output-header">
                 <span>OUTPUT</span>
