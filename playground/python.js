@@ -135,7 +135,7 @@ async function loadSelectedExample() {
         output.textContent = "Example loaded. Add any required input, then run it.";
         exampleStatus.textContent = `${title} loaded from ifehdelight-python-playground.`;
         if (path === "contact-book/contact.py") {
-            exampleStatus.textContent += " Contact data stays in this browser runtime and resets when the page is reloaded.";
+            exampleStatus.textContent += " Contact data stays in this browser runtime and resets when you stop Python or reload the page.";
         }
     } catch (error) {
         exampleStatus.textContent = `Could not load the example: ${error.message}`;
