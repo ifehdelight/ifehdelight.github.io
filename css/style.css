@@ -161,11 +161,20 @@ body,.site-wrap{background:var(--bg);color:var(--ink)}
 .form-submit-row p{max-width:330px;margin:0;color:var(--muted);font-size:10px;line-height:1.6}
 .contact-options{padding-top:3px}
 .contact-options-label{display:block;margin-bottom:12px}
-.contact-option{display:grid;gap:7px;padding:15px 0;border-top:1px solid var(--line);text-decoration:none}
-.contact-option>span{color:var(--muted);font:10px var(--font-mono)}
-.contact-option b{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:500;overflow-wrap:anywhere}
-.contact-option b span{color:var(--accent)}
-.contact-option:hover b{color:var(--accent)}
+.contact-option{display:grid;grid-template-columns:42px 1fr 16px;align-items:center;gap:13px;padding:15px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;transition:color .18s,border-color .18s}
+.contact-option:last-of-type{border-bottom:1px solid var(--line)}
+.contact-option-icon{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.contact-option-icon svg{width:19px;height:19px}
+.whatsapp-icon{color:#25d366}
+.whatsapp-icon svg{fill:currentColor}
+.email-icon{color:#c9f26b}
+.email-icon svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.contact-option-copy{display:grid;gap:5px}
+.contact-option-copy>span{color:var(--muted);font:9px var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
+.contact-option-copy b{font-size:13px;font-weight:500}
+.contact-option-arrow{color:var(--muted);font-size:15px;transition:transform .18s,color .18s}
+.contact-option:hover,.contact-option:focus-visible{color:var(--accent)}
+.contact-option:hover .contact-option-arrow{color:var(--accent);transform:translate(2px,-2px)}
 .social-links{gap:8px;margin-top:18px}
 .social-links a{min-width:42px;min-height:42px;border-color:var(--line);border-radius:8px;color:#c9d1d9}
 .social-links a:hover{border-color:var(--accent);background:var(--panel)}
