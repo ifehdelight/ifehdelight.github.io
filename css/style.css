@@ -136,6 +136,9 @@ body,.site-wrap{background:var(--bg);color:var(--ink)}
 .icon-link:hover{background:var(--panel-2)}
 .toolkit{background:var(--bg)}
 .stack-groups,.stack-group{border-color:var(--line)}
+.stack-icons{display:flex;align-items:center;gap:9px;margin:9px 0 7px}
+.stack-icons img{width:22px;height:22px;object-fit:contain}
+.stack-group p{margin-bottom:0}
 .stack-group>b{color:var(--muted)}
 .stack-group small{color:var(--muted)}
 .stack-group:hover{background:rgba(88,166,255,.06)}
