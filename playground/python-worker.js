@@ -45,7 +45,7 @@ self.addEventListener("message", async (event) => {
         let inputIndex = 0;
         const inputLines = event.data.stdinLines || [];
         pyodide.setStdin({
-            stdin: () => inputLines[inputIndex++]
+            stdin: () => inputLines[inputIndex++] ?? null
         });
 
         await pyodide.loadPackagesFromImports(code);

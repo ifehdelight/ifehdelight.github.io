@@ -18,7 +18,7 @@ let pythonReady = false;
 
 function createPythonWorker() {
     pythonReady = false;
-    pythonWorker = new Worker("./python-worker.js?v=repo-examples-1", { type: "module" });
+    pythonWorker = new Worker("./python-worker.js?v=repo-examples-3", { type: "module" });
 
     statusElement.textContent = "Loading Python...";
     runButton.disabled = true;
@@ -65,6 +65,15 @@ function createPythonWorker() {
                 finishExecution();
             }
         }
+    };
+
+    pythonWorker.onmessageerror = () => {
+        output.appendChild(document.createTextNode("Could not read a response from the Python worker.\n"));
+        pythonReady = false;
+        isRunning = false;
+        runButton.disabled = true;
+        stopButton.disabled = true;
+        statusElement.textContent = "Python worker stopped — reload to retry";
     };
 
     pythonWorker.onerror = (error) => {
