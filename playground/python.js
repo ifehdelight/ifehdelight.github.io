@@ -18,7 +18,7 @@ let pythonReady = false;
 
 function createPythonWorker() {
     pythonReady = false;
-    pythonWorker = new Worker("./python-worker.js?v=pyodide-0.27.8-fix3", { type: "module" });
+    pythonWorker = new Worker("./python-worker.js?v=pyodide-0.27.8-fix4", { type: "module" });
 
     statusElement.textContent = "Loading Python...";
     runButton.disabled = true;
