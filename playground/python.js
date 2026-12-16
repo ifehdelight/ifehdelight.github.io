@@ -18,7 +18,7 @@ let pythonReady = false;
 
 function createPythonWorker() {
     pythonReady = false;
-    pythonWorker = new Worker("./python-worker.js?v=pyodide-0.27.8-fix1", { type: "module" });
+    pythonWorker = new Worker("./python-worker.js?v=pyodide-0.27.8-fix2", { type: "module" });
 
     statusElement.textContent = "Loading Python...";
     runButton.disabled = true;
@@ -42,6 +42,17 @@ function createPythonWorker() {
             stderrSpan.className = "stderr-text";
             stderrSpan.textContent = data.text;
             output.appendChild(stderrSpan);
+        }
+
+        if (data.type === "stdin") {
+            output.appendChild(document.createTextNode(data.text + "\n"));
+        }
+
+        if (data.type === "eof") {
+            output.appendChild(document.createTextNode(
+                `\nProgram stopped: it called input() but only ${data.provided} line(s) of input were provided. Add one line per input() call in the INPUT box, then run again.\n`
+            ));
+            finishExecution();
         }
 
         if (data.type === "complete") {

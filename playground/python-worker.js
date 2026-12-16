@@ -1,22 +1,39 @@
 import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v0.27.8/full/pyodide.mjs";
 
 let pyodide;
+let stdoutFlusher;
+let stderrFlusher;
+
+function createStreamFlusher(type) {
+    const decoder = new TextDecoder();
+    let bytes = [];
+    return {
+        write(byte) {
+            bytes.push(byte);
+            if (bytes.length >= 8192) this.flush();
+        },
+        flush() {
+            if (!bytes.length) return;
+            const text = decoder.decode(new Uint8Array(bytes), { stream: true });
+            bytes = [];
+            if (text) self.postMessage({ type, text });
+        }
+    };
+}
+
+function flushStreams() {
+    stdoutFlusher?.flush();
+    stderrFlusher?.flush();
+}
 
 async function initialize() {
     try {
         pyodide = await loadPyodide();
 
-        pyodide.setStdout({
-            batched: (text) => {
-                self.postMessage({ type: "output", text: text + "\n" });
-            }
-        });
-
-        pyodide.setStderr({
-            batched: (text) => {
-                self.postMessage({ type: "stderr", text: text + "\n" });
-            }
-        });
+        stdoutFlusher = createStreamFlusher("output");
+        stderrFlusher = createStreamFlusher("stderr");
+        pyodide.setStdout({ raw: (byte) => stdoutFlusher.write(byte) });
+        pyodide.setStderr({ raw: (byte) => stderrFlusher.write(byte) });
 
         self.postMessage({ type: "ready" });
 
@@ -40,20 +57,33 @@ self.addEventListener("message", async (event) => {
         return;
     }
 
+    let inputLines = [];
     try {
         const code = event.data.code;
         let inputIndex = 0;
-        const inputLines = event.data.stdinLines || [];
+        inputLines = event.data.stdinLines || [];
         pyodide.setStdin({
-            stdin: () => inputLines[inputIndex++] ?? null
+            stdin: () => {
+                if (inputIndex >= inputLines.length) return null;
+                flushStreams();
+                const line = inputLines[inputIndex++];
+                self.postMessage({ type: "stdin", text: line });
+                return line;
+            }
         });
 
         await pyodide.loadPackagesFromImports(code);
         await pyodide.runPythonAsync(code);
 
+        flushStreams();
         self.postMessage({ type: "complete" });
 
     } catch (error) {
+        flushStreams();
+        if (String(error.message).includes("EOFError")) {
+            self.postMessage({ type: "eof", provided: inputLines.length });
+            return;
+        }
         self.postMessage({
             type: "error",
             text: error.message
