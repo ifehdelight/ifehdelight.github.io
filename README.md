@@ -31,7 +31,7 @@ Other details:
 - **SEO & social sharing** — Open Graph / Twitter meta tags, canonical URL, JSON-LD `Person` schema, `robots.txt`, and `sitemap.xml`.
 - **Installable (PWA)** — `site.webmanifest` with icons and a dark (`#0d1117`) theme, matching the GitHub-dark styling.
 - **Accessibility** — skip link, semantic landmarks, visible focus handling, and reduced-motion-friendly reveals.
-- **Security headers** — a restrictive Content Security Policy (`default-src 'self'`, no objects/plugins) via `<meta>` on both pages; the playground additionally allows the Pyodide CDN, `wasm-unsafe-eval`, and the GitHub raw example files it fetches.
+- **Security headers** — a restrictive Content Security Policy (`default-src 'self'`, no objects/plugins) via `<meta>` on both pages; the playground additionally allows the Pyodide CDN, the GitHub raw example files it fetches, and `'wasm-unsafe-eval'`/`'unsafe-eval'` (Pyodide's Emscripten runtime compiles WASM and registers JS interop functions via `eval()` at startup, so both are required for it to load).
 
 ## Featured projects
 
