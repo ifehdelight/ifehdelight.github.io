@@ -31,6 +31,7 @@ Other details:
 - **SEO & social sharing** — Open Graph / Twitter meta tags, canonical URL, JSON-LD `Person` schema, `robots.txt`, and `sitemap.xml`.
 - **Installable (PWA)** — `site.webmanifest` with icons and a dark (`#0d1117`) theme, matching the GitHub-dark styling.
 - **Accessibility** — skip link, semantic landmarks, visible focus handling, and reduced-motion-friendly reveals.
+- **Security headers** — a restrictive Content Security Policy (`default-src 'self'`, no objects/plugins) via `<meta>` on both pages; the playground additionally allows the Pyodide CDN, `wasm-unsafe-eval`, and the GitHub raw example files it fetches.
 
 ## Featured projects
 
@@ -45,7 +46,7 @@ Other details:
 
 [`playground/python.html`](https://ifehdelight.github.io/playground/python.html) is a small in-browser Python editor for learning by building. The same editor is embedded in the homepage's Python Playground section.
 
-- Python runs **entirely in the browser** via [Pyodide](https://pyodide.org/) (v0.27.7, loaded from CDN) inside a Web Worker — no server round-trip.
+- Python runs **entirely in the browser** via [Pyodide](https://pyodide.org/) (v0.27.8, loaded from CDN) inside a Web Worker — no server round-trip.
 - Choose a project to load its current `.py` source from [ifehdelight-python-playground](https://github.com/ifehdelight/ifehdelight-python-playground), then open its source on GitHub or edit and run it in the browser.
 - Programs using `input()` read queued responses from the optional input box, one response per line.
 - `stdout` and `stderr` are streamed separately to the output panel, so errors are visually distinct.
