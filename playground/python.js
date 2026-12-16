@@ -18,7 +18,7 @@ let pythonReady = false;
 
 function createPythonWorker() {
     pythonReady = false;
-    pythonWorker = new Worker("./python-worker.js?v=pyodide-0.27.8-fix2", { type: "module" });
+    pythonWorker = new Worker("./python-worker.js?v=pyodide-0.27.8-fix3", { type: "module" });
 
     statusElement.textContent = "Loading Python...";
     runButton.disabled = true;
@@ -104,10 +104,27 @@ function finishExecution() {
     statusElement.textContent = pythonReady ? "Python ready" : "Failed to load Python";
 }
 
+programInput.addEventListener("input", () => {
+    programInput.closest(".program-input-wrap")?.classList.remove("is-missing");
+});
+
 runButton.addEventListener("click", () => {
     if (isRunning || !pythonWorker || !pythonReady) return;
 
     output.textContent = "";
+    const inputCalls = (codeEditor.value.match(/\binput\s*\(/g) || []).length;
+    const providedLines = programInput.value ? programInput.value.split(/\r?\n/) : [];
+    const inputWrap = programInput.closest(".program-input-wrap");
+    if (inputCalls > 0 && providedLines.length < inputCalls) {
+        inputWrap?.classList.add("is-missing");
+        output.appendChild(document.createTextNode(
+            `Note: this code calls input() ${inputCalls} time(s) but the INPUT box has ${providedLines.length} line(s). ` +
+            `If the program asks for more, add one line per input() call there and run again (calls inside loops may need extra lines).\n\n`
+        ));
+        programInput.focus();
+    } else {
+        inputWrap?.classList.remove("is-missing");
+    }
     isRunning = true;
     runButton.disabled = true;
     stopButton.disabled = false;

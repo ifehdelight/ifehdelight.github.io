@@ -244,6 +244,7 @@ body {
 .program-input-wrap > label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 .program-input-wrap > label span { color: #888; font-weight: 400; letter-spacing: 0; }
 #program-input { width: 100%; min-height: 62px; resize: vertical; padding: 10px 12px; border: 1px solid #ddd; border-radius: 7px; background: #fff; color: #333; font: .82rem/1.5 monospace; }
+.program-input-wrap.is-missing #program-input { border-color: #d1242f; box-shadow: 0 0 0 3px rgba(209,36,47,.18); }
 .is-embedded { min-width: 0; background: #f8f8fb; }
 .is-embedded .playground { max-width: 100%; padding: 12px; }
 .is-embedded .playground-header { margin-bottom: 0; }
