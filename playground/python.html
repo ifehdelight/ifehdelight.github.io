@@ -10,7 +10,7 @@
 
     <title>Python Playground | Ifehdelight</title>
 
-    <link rel="stylesheet" href="python.css?v=pyodide-0.27.8-fix4">
+    <link rel="stylesheet" href="python.css?v=pyodide-0.27.8-fix5">
 
 </head>
 
@@ -41,6 +41,14 @@
 
         <section class="editor-container">
 
+            <div class="mode-bar">
+                <div class="mode-toggle" role="group" aria-label="Playground mode">
+                    <button id="mode-script" class="mode-btn is-active" type="button" aria-pressed="true">Script</button>
+                    <button id="mode-interactive" class="mode-btn" type="button" aria-pressed="false">Interactive</button>
+                </div>
+                <span id="mode-hint" class="mode-hint">Write a program, add any input() answers below, then Run.</span>
+            </div>
+
             <div class="example-toolbar">
                 <label for="example-select">PROJECTS FROM YOUR PYTHON REPO</label>
                 <div class="example-controls">
@@ -60,7 +68,7 @@
             </div>
 
             <div class="editor-toolbar">
-                <span>main.py</span>
+                <span id="editor-title">main.py</span>
 
                 <div class="editor-actions">
                     <button id="stop-button" disabled>
@@ -101,6 +109,11 @@ print("Total:", total)</textarea>
 
             <pre id="output">Waiting for Python runtime...</pre>
 
+            <div class="repl-input-row" id="repl-input-row" hidden>
+                <span class="repl-prompt" id="repl-prompt">&gt;&gt;&gt;</span>
+                <input id="repl-input" type="text" disabled autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type Python, press Enter" aria-label="Interactive Python input">
+            </div>
+
         </section>
 
         <footer class="playground-footer">
@@ -110,7 +123,7 @@ print("Total:", total)</textarea>
 
     </main>
 
-    <script src="python.js?v=pyodide-0.27.8-fix4"></script>
+    <script src="python.js?v=pyodide-0.27.8-fix5"></script>
 
 </body>
 </html>
