@@ -47,10 +47,11 @@ Other details:
 [`playground/python.html`](https://ifehdelight.github.io/playground/python.html) is a small in-browser Python editor for learning by building. The same editor is embedded in the homepage's Python Playground section.
 
 - Python runs **entirely in the browser** via [Pyodide](https://pyodide.org/) (v0.27.8, loaded from CDN) inside a Web Worker — no server round-trip.
-- Choose a project to load its current `.py` source from [ifehdelight-python-playground](https://github.com/ifehdelight/ifehdelight-python-playground), then open its source on GitHub or edit and run it in the browser.
-- Programs using `input()` read queued responses from the optional input box, one response per line.
+- Two modes, switchable at the top of the playground:
+  - **Script** — the editor above. Choose a project to load its current `.py` source from [ifehdelight-python-playground](https://github.com/ifehdelight/ifehdelight-python-playground), then open its source on GitHub or edit and run it in the browser. Programs using `input()` read queued responses from the optional input box, one response per line; answers are echoed into the output next to their prompts. Running out of provided lines stops with a plain-language explanation (not a traceback), and the page warns before running when the code's `input()` calls outnumber the provided lines.
+  - **Interactive** — a terminal-style REPL (`>>>` / `...` prompts, blank line finishes a block, variables persist between lines until Stop). When a program calls `input()`, its own prompt is shown and the next line you type is the answer, so it behaves like a normal Python environment. Output printed by a statement *before* its `input()` call appears once, after your answer. Reading `sys.stdin` directly is not supported in this mode — use `input()`.
 - `stdout` and `stderr` are streamed separately to the output panel, so errors are visually distinct.
-- Run / Stop / Clear controls; **Stop** terminates and recreates the worker, so infinite loops can be interrupted.
+- Run / Stop / Clear controls; **Stop** terminates and recreates the worker, so infinite loops can be interrupted (in Interactive mode this also resets the session).
 - The editor inserts four spaces on `Tab` instead of moving focus.
 - If the runtime fails to load, Run stays disabled and the status line explains the failure instead of silently hanging.
 
